@@ -1,0 +1,140 @@
+/* Body */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container for pages */
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #333333;
+    margin-bottom: 30px;
+}
+
+/* Habit cards */
+.habit-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e3f2fd; /* light blue */
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.habit-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+button, .btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.btn-done {
+    background-color: #4CAF50;
+    color: white;
+    margin-left: 5px;
+}
+
+.btn-done:hover {
+    background-color: #45a049;
+}
+
+.btn-missed {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn-missed:hover {
+    background-color: #e53935;
+}
+
+.btn-add, .btn-back {
+    background-color: #1976d2;
+    color: white;
+    margin: 10px 5px;
+}
+
+.btn-add:hover, .btn-back:hover {
+    background-color: #1565c0;
+}
+
+/* History table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: center;
+}
+
+table th {
+    background-color: #1976d2;
+    color: white;
+    font-size: 1rem;
+}
+
+table tr:nth-child(even) {
+    background-color: #e3f2fd;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* Status badges */
+.badge-done {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.badge-missed {
+    background-color: #f44336;
+    color: white;
+}
+/* Clean link style */
+/* .clean-link {
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.clean-link:hover {
+    text-decoration: underline;
+} */
+
+/* Remove default link look everywhere */
+a {
+    text-decoration: none;
+}
+/* When habit is marked today */
+/* .habit-marked {
+    background-color: #e8f5e9;
+} */

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add New Habit</h2>
+
+<form method="POST" action="/add-habit" style="max-width:420px; margin:0 auto;">
+
+    <input type="text"
+           name="habit"
+           placeholder="Enter habit name"
+           required
+           autocomplete="off"
+           style="width:100%; padding:14px; font-size:1rem; margin-bottom:20px;">
+
+    <button class="btn btn-add" style="width:100%;">
+        Add Habit
+    </button>
+</form>
+
+<p style="text-align:center; margin-top:25px;">
+    <a href="/habits" class="clean-link">← Back to Habits</a>
+</p>
+
+{% endblock %}

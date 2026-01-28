@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width: 420px;">
+    <h2>Sign Up</h2>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username"
+               required autocomplete="off"
+               style="width:100%; padding:12px; margin-bottom:15px; font-size:1rem;">
+
+        <input type="password" name="password" placeholder="Password (min 8 chars)"
+               required autocomplete="off"
+               style="width:100%; padding:12px; margin-bottom:20px; font-size:1rem;">
+
+        <button class="btn btn-add" style="width:100%;">Create Account</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        Already have an account?
+        <a href="/login" class="clean-link">Login</a>
+    </p>
+</div>
+{% endblock %}

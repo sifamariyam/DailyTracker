@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>Your Habits</h2>
+
+    {% if habits %}
+        {% for habit in habits %}
+        <div class="habit-card {% if habit.last_status == 'done' %}done{% endif %}" id="habit-{{ habit.id }}">
+            <!-- Habit name -->
+            <span id="habit-name-{{ habit.id }}">{{ habit.name }}</span>
+
+            <!-- Edit & Save buttons -->
+            <button type="button" class="btn btn-edit" onclick="editHabit({{ habit.id }})">✏️ Edit</button>
+            <button type="button" class="btn btn-save" id="save-{{ habit.id }}" style="display:none;" onclick="saveHabit({{ habit.id }})">💾 Save</button>
+
+            <!-- Delete button -->
+            <button type="button" class="btn btn-missed" onclick="deleteHabit({{ habit.id }})">🗑 Delete</button>
+
+            <!-- Single checkbox for Done/Missed -->
+            <div>
+                <label>
+                    <input type="checkbox" id="checkbox-{{ habit.id }}"
+                           onchange="toggleHabit({{ habit.id }})"
+                           {% if habit.last_status == 'done' %}checked{% endif %}>
+                    Done
+                </label>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center;">
+            No habits added yet. <a href="/add-habit">Add one now!</a>
+        </p>
+    {% endif %}
+
+    <div style="text-align:center;">
+        <a href="/add-habit" class="btn btn-add">Add Habit</a>
+        <a href="/history" class="btn btn-back">View History</a>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+function deleteHabit(habitId) {
+    if (!confirm("Delete this habit?")) return;
+
+    fetch(`/delete-habit/${habitId}`, { method: "POST" })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById(`habit-${habitId}`).remove();
+            }
+        });
+}
+
+function editHabit(habitId) {
+    const span = document.getElementById(`habit-name-${habitId}`);
+    const currentName = span.innerText;
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = currentName;
+    input.id = `input-${habitId}`;
+
+    span.replaceWith(input);
+    document.getElementById(`save-${habitId}`).style.display = "inline-block";
+}
+
+function saveHabit(habitId) {
+    const input = document.getElementById(`input-${habitId}`);
+    const newName = input.value.trim();
+
+    if (!newName) {
+        alert("Habit name cannot be empty");
+        return;
+    }
+
+    fetch(`/edit-habit/${habitId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: newName })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            const span = document.createElement("span");
+            span.id = `habit-name-${habitId}`;
+            span.innerText = data.name;
+
+            input.replaceWith(span);
+            document.getElementById(`save-${habitId}`).style.display = "none";
+        }
+    });
+}
+
+function toggleHabit(habitId) {
+    const checkbox = document.getElementById(`checkbox-${habitId}`);
+    const status = checkbox.checked ? "done" : "missed";
+
+    fetch(`/log-habit/${habitId}/${status}`)
+        .then(res => {
+            if (!res.ok) throw new Error("Failed to update habit");
+            // Toggle strikethrough class
+            const card = document.getElementById(`habit-${habitId}`);
+            if (status === 'done') {
+                card.classList.add('done');
+            } else {
+                card.classList.remove('done');
+            }
+        })
+        .catch(err => {
+            alert("Error updating habit");
+            checkbox.checked = !checkbox.checked; // revert if error
+        });
+}
+</script>
+
+<!-- Optional CSS for done habits -->
+<style>
+.habit-card.done span {
+    text-decoration: line-through;
+    color: gray;
+}
+.habit-card {
+    padding: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+.btn {
+    margin-right: 5px;
+}
+</style>
+{% endblock %}
+
